@@ -1,0 +1,289 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={The faintest spherical annihilation signal},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}DARK MATTER \quad / \quad COLLISIONLESS EQUILIBRIUM}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\sffamily\color{green}RESEARCH NOTE \quad / \quad A SHARP BOUND AND AN OPEN QUESTION}\par
+{\Huge\bfseries\color{ink} The faintest spherical annihilation signal\par}
+{\large Xinglang Zhang and Zhiqing Cui}\par
+
+\subt{Aperture dependence}
+How small can the dark matter annihilation signal be for a self-gravitating sphere of fixed mass and bounding radius? A spatially uniform ball minimizes the integral of density squared if one ignores dynamics. Its edge is incompatible with a bounded equilibrium distribution and an energy cutoff at the surface. We instead compare collisionless equilibria with a constant phase-space density on the bound states, often called a waterbag.
+
+Use unit mass, bounding radius and gravitational constant. Write $\dd V=4\pi r^2\dd r$. Put $\rho_*$ for the waterbag density of Section 1 and define the aperture integral
+\[
+ J_b(\rho)=\int_0^1 w_b(r)\rho(r)^2\dd V,\quad
+ w_b(r)=
+ \begin{cases}
+ 1&r\le b,\\
+ 1-\sqrt{1-b^2/r^2}&r>b .
+ \end{cases}
+\]
+These are the fractions of spherical shells inside a centered cylinder of radius $0<b\le1$. The parallel-ray approximation gives the usual distant-source $J$-factor upon division by distance squared [1]. For velocity-independent annihilation the particle physics enters separately. We hold the halo mass and size fixed. Inference of either from stellar kinematics involves additional assumptions [2].
+
+\subt{Question}
+For every spherical equilibrium in Section 1 with a distribution nondecreasing in relative binding energy and nonincreasing in squared angular momentum, does
+\[
+ \boxed{\quad J_b(\rho)\ \ge\ J_b(\rho_*)\quad\text{for every }0<b<1\ ?\quad}
+\]
+
+\subt{Results submitted for review}
+For the full sphere we obtain the stronger inequality
+\[
+ J_1(\rho)\ \ge\ J_1(\rho_*)+0.03\int_0^1(\rho-\rho_*)^2\dd V,\qquad
+ 0.5945931213<J_1(\rho_*)<0.5945931214.
+\]
+This uses an interval calculation for an ordinary differential equation. For distributions depending only on energy we prove the aperture inequality for every $b$ by an independent mass comparison. The remaining case combines angular-momentum dependence with a finite aperture.
+
+\page{1 \quad Equilibria and normalizations}
+Let $r=|\mathbf x|$, $v_r=\mathbf v\cdot\mathbf x/r$, $v_t^2=|\mathbf v|^2-v_r^2$. Require a radial $C^2$ relative potential $\psi$ on $[0,1]$ and a bounded nonnegative Borel function $f$ of the invariants
+\[
+ E=\psi(r)-|\mathbf v|^2/2,\qquad j=r^2v_t^2,\qquad
+ \rho(r)=\int_{\R^3}f(E,j)\dd^3v .
+\]
+Take $f=0$ for $E\le0$, nondecreasing in $E$ at fixed $j$ and nonincreasing in $j$ at fixed $E$. Forms involving a jump are allowed. Self-consistency means
+\[
+ M(r)=4\pi\int_0^r s^2\rho(s)\dd s,\qquad
+ \psi(r)=\int_r^1 M(s)s^{-2}\dd s,\qquad M(1)=1 .
+\]
+The identities for the density need only hold almost everywhere. They imply $\psi'(0)=0$, $\psi'(1)=-1$ and $\psi>0$ inside. Continue $\psi$ as $1/r-1$ outside. The relative energy has the opposite sign from ordinary single-particle energy, up to the cutoff constant. No external potential, central point mass or boundary pressure is present. We impose no dynamical stability test.
+
+In this static spherical field both arguments of $f$ are conserved. The flow preserves phase-space volume. Thus this law is stationary, including for measurable $f$, as in the characteristic construction for Vlasov--Poisson equilibria [3]. The potential has a Lipschitz force across the center and boundary. The support is bounded in position and velocity.
+
+\subt{Reference sphere}
+Use the regular Lane--Emden solution
+\[
+ U''+\frac2t U'=-U^{3/2},\qquad U(0)=1,\quad U'(0)=0
+\]
+up to its first zero $R$, enclosed below in Section 7. Set
+\[
+ A=-1/(RU'(R)),\quad D=R^2 A/(4\pi),\quad
+ p(r)=A U(Rr),\qquad \rho_*(r)=D U(Rr)^{3/2}.
+\]
+These satisfy the required equations, with total mass one. Take $f_*=3D/(4\pi(2A)^{3/2})$ for $E>0$ and zero otherwise. Its velocity ball gives exactly $\rho_*$. Write $M_*$ for the corresponding enclosed mass and $J_*=J_1(\rho_*)$. Restoring physical scales multiplies $J_b$ by halo mass squared divided by bounding radius cubed, at fixed fractional aperture.
+\page{2 \quad Every aperture for isotropic halos}
+Here $f=f(E)$. The ratio $\rho/\psi^{3/2}$ is nonincreasing in $r$. Indeed scale the velocity ball to unit radius and use monotonicity of $f$ with the decreasing argument $\psi(1-|\mathbf u|^2)$. In particular $\rho$ is nonincreasing.
+
+For any continuous nonnegative enclosed-mass curve $m$ with $m(1)=1$ and $m(r)=O(r^3)$, set
+\[
+ P_m(r)=\int_r^1 m(s)s^{-2}\dd s,\qquad
+ (Tm)(r)=\frac{\int_0^r s^2P_m(s)^{3/2}\dd s}
+ {\int_0^1 s^2P_m(s)^{3/2}\dd s}.
+\]
+Start with $m_0(r)=r^3$ and put $m_{n+1}=Tm_n$. For positive curves on $r>0$, if $m/\tilde m$ decreases, then $P_m/P_{\tilde m}$ decreases by taking a weighted average over $[r,1]$. Hence $Tm/T\tilde m$ decreases by averaging a decreasing ratio over $[0,r]$. Decreasing here allows equality.
+
+\subt{An increasing sequence of lower mass curves}
+Both $m_1/m_0$ and $M_*/m_0$ decrease by the decreasing densities. Also $TM_*=M_*$. Thus $m_{n+1}/m_n$ and $M_*/m_n$ decrease for all $n$. These ratios are one at the surface, so
+\[
+ r^3\le m_n(r)\le m_{n+1}(r)\le M_*(r).
+\]
+By dominated convergence the limit is a fixed point, bounded by $M_*=O(r^3)$. Its relative potential is a regular index-$3/2$ Lane--Emden solution after scaling its central value and its radial variable. The positive potential vanishes first at 1, with derivative $-1$ there. These fix both scales, so the limit is $M_*$. Uniqueness of the regular central solution follows also from the integral equation in Section 7.
+
+Next $M/m_0$ decreases. If $M/m_n$ decreases, then
+\[
+ \frac{\rho}{P_{m_n}^{3/2}}
+ =\frac{\rho}{\psi^{3/2}} \left(\frac{P_M}{P_{m_n}}\right)^{3/2}
+\]
+decreases, so $M/m_{n+1}$ decreases. This proves $M\ge M_*$ in the limit.
+
+\subt{From mass to projected annihilation}
+Since $w_b\rho_*$ is nonincreasing, integration by parts against $M-M_*$ gives
+\[
+ J_b(\rho)-J_b(\rho_*)=
+ \int w_b(\rho-\rho_*)^2\dd V+2\int w_b\rho_*\dd(M-M_*)
+ \ \ge\ \int w_b(\rho-\rho_*)^2\dd V.
+\]
+The derivative singularity at $b$ is harmless for the bounded-variation weight.
+\page{3 \quad A weighted virial inequality}
+We now allow angular-momentum dependence. Take a bounded smooth interior weight $g(r)$ with $rg'$ bounded. Set
+\[
+ H(r)=\tfrac65g(r)+\tfrac25 r g'(r),\qquad
+ H\ge0,\qquad g-rg'\ge0 .
+\]
+The last two conditions imply $g\ge0$. Stationarity applied to $g(r)\mathbf x\cdot\mathbf v$ gives
+\[
+ \int g(r) M(r)r^{-1}\dd M(r)=
+ \int \big[g\langle|\mathbf v|^2\rangle+rg'\langle v_r^2\rangle\big]\dd M .
+\]
+Here the averages at radius $r$ use the normalized local velocity distribution. One may first use cutoffs near the endpoints and then pass to the limit. At radius $\varepsilon$ the mass is $O(\varepsilon^3)$, and near the edge $\rho=O((1-r)^{3/2})$ by bounded $f$. Together with $|\mathbf v|^2\le2\psi$ these bounds absorb the cutoff derivatives. Compare the spherical virial approach in [4].
+
+\subt{Three local velocity bounds}
+At fixed velocity direction the weight is nonincreasing with speed. Comparing with the uniform velocity ball by negative covariance of increasing and decreasing functions gives $S=\langle|\mathbf v|^2\rangle\le6\psi/5$. At fixed speed the weight increases with $|v_r|$, hence $P=\langle v_r^2\rangle\ge S/3$. At fixed tangential velocity the density decreases with $|v_r|$ on the allowed radial interval, so $P\le(2\psi-\langle v_t^2\rangle)/3$. In particular
+\[
+ 2P+\langle v_t^2\rangle\le4\psi/3+\langle v_t^2\rangle/3\le8\psi/5 .
+\]
+Where $rg'\le0$ we have $gS+rg'P\le(g+rg'/3)S\le H\psi$. Where $rg'\ge0$, write the expression as $(g-rg')S+rg'(S+P)$ and use the last display. Thus for every allowed halo,
+\[
+ \boxed{\quad {\cal A}_g(M)=\int_0^1 [H\psi-g M/r]\dd M\ge0 .\quad}
+\]
+The waterbag attains equality for every such weight. This functional is quadratic in $M$ because $\psi=P_M$. The next step is to choose $g$ so that its linearization at $M_*$ matches the desired objective on fixed-mass perturbations.
+
+\page{4 \quad Choosing the weight by an adjoint equation}
+Let ${\cal G}$ map a radial density to its relative potential with zero value at 1. Its symmetric kernel in $\dd V$ is $1/\max(r,s)-1$. Define $W=3\rho_*/(2p)$. Choose $Q$ by
+\[
+ Q-{\cal G}(WQ)=2\rho_*-2J_* .\tag{1}
+\]
+Here and below $J_*$ is the full-sphere integral. For an explicit regular solution take the dimensionless auxiliary function
+\[
+ V''+\frac2t V'=-\tfrac32(\sqrt U\,V+2U^2),\qquad V(0)=V'(0)=0 .
+\]
+With $t=Rr$ write
+\[
+ Q=D\big[2U^{3/2}+V+c(4U+tU')\big],\qquad c=A(2J_*/D+V(R)).
+\]
+Indeed $4U+tU'$ solves the homogeneous linearized equation by scaling the Lane--Emden solution. Its value at $R$ is $-1/A$. Thus $Q-2\rho_*$ has radial Laplacian $-4\pi WQ$, is regular at zero and has boundary value $-2J_*$, proving (1). Moreover
+\[
+ 0=\int\rho_*(2\rho_*-2J_*)\dd V
+ =\int(\rho_*-pW)Q\dd V=-\tfrac12\int\rho_* Q\dd V .
+\]
+This cancellation will control the weight at the surface.
+
+\subt{From the auxiliary solution to a virial weight}
+Define
+\[
+ g(r)=\frac{5}{2r^3p(r)^{5/2}}\int_0^r s^2 p(s)^{3/2}Q(s)\dd s .
+\]
+Then $Hp+gr p'=Q$ by differentiation. The origin is regular. The numerator integral can be taken backwards from the surface by the cancellation just proved, ensuring bounded $g$. Section 8 verifies
+\[
+ \left|H-(2.172-1.26r^2)\right|<0.095,\qquad
+ g-rg'=4g-\tfrac52H>1.75+0.50r^2 .\tag{2}
+\]
+In particular $H>0$ and $rg'$ is bounded.
+
+Let $\eta=\rho-\rho_*$, $m=M-M_*$ and $v={\cal G}\eta$. In the first variation of ${\cal A}_g$ the density variation contributes $\int Q\eta\dd V$. The potential variation contributes
+\[
+ \int (Hv+grv')\rho_*\dd V=-\int WQv\dd V,
+\]
+by parts, using $\rho_*'=Wp'$. By (1), symmetry and mass conservation, the total is $2\int\rho_*\eta\dd V$, as required.
+
+\page{5 \quad Controlling the quadratic remainder}
+By the exact quadratic expansion about $M_*$, the inequality in Section 3 and matching of first variations in Section 4 give
+\[
+ J_1(\rho)-J_*\ \ge\ \int\eta^2\dd V-{\cal A}_g(m).
+\]
+Use the norms
+\[
+ N=\int_0^1\frac{(m')^2}{r^2}\dd r=4\pi\int\eta^2\dd V,\qquad
+ B=\int_0^1\frac{m^2}{r^2}\dd r\le\frac{N}{20},\qquad
+ \int_0^1 r^2v^2\dd r\le\frac B{\pi^2}.
+\]
+For the second estimate put $k=\sqrt{20}$ and $u(r)=\sin(kr)-kr\cos(kr)$. Then $(u'/r^2)'=-20u/r^2$ and $u>0$ on $(0,1]$ by $u'=k^2r\sin(kr)$ and $u(1)>0$. Expanding $\int u^2[(m/u)']^2/r^2$ gives $N-20B$ with zero boundary terms since $m(1)=0$, $m=O(r^3)$ at zero. For the third estimate apply Dirichlet Poincar\'e to $rv$, using $\int [(rv)']^2=\int r^2(v')^2=B$.
+
+\subt{An explicit gap}
+Write $H_0=a-br^2$ with $a=2.172$, $b=1.26$ in this subsection only. Integrating the term with $gmm'/r$ by parts gives
+\[
+ {\cal A}_g(m)=\int_0^1\!\left[H v m'-\tfrac12(g-rg')m^2/r^2\right]\dd r.
+\]
+The error from replacing $H$ by $H_0$ is bounded by $0.095\sqrt{NB}/\pi$. Integrating $H_0vm'$ by parts, using $v'=-m/r^2$ and (2), leaves the upper bound
+\[
+ (a-0.875)B+\int_0^1 \left[2brvm-(b+0.25)m^2\right]\dd r .
+\]
+The square bracket is bounded above by $b^2 r^2 v^2/(b+0.25)$. Consequently
+\[
+ {\cal A}_g(m)\ \le\
+ \left[\frac{a-0.875+b^2/((b+0.25)\pi^2)}{20}
+       +\frac{0.095}{\pi\sqrt{20}}\right] N
+ \ <\ \frac{0.97}{4\pi} N
+\]
+when $N>0$. The final scalar comparison and $u(1)>0$ are checked in the supplied code. This proves the stated full-sphere inequality, also immediate at $N=0$. It gives uniqueness of the minimizing density, without a claim of uniqueness of its phase-space representation.
+\page{6 \quad A mass crossing that obstructs a shortcut}
+The proof for isotropic equilibria used $M\ge M_*$ at every radius. This comparison is false once angular momentum is allowed, even for a mild radial preference.
+
+Let $e=1/50$ and repeat the shooting construction of Section 1 with
+\[
+ U_e''+\frac2t U_e'=-U_e^{3/2}(1-e t^2 U_e).
+\]
+Use $R_e,A_e,D_e$ defined from $U_e$ as before. The normalized density and distribution are
+\begin{align*}
+ \rho_e&=D_e U_e^{3/2}(1-e t^2 U_e),\qquad t=R_e r,\\
+ f_e(E,j)&=\frac{3D_e}{4\pi(2A_e)^{3/2}}\,
+  \mathbf 1_{\{E>0\}}\left(1-\frac{5eR_e^2}{4A_e}j\right)_+ .
+\end{align*}
+Indeed the uniform velocity ball has mean $v_t^2=4\psi/5$ and the angular factor is positive throughout the ball. To see the latter, $R_e<4$ by Section 7, and $U_e\le1$ before its first zero by integrating the equation as long as $t<4$ and $U_e\le1$. Thus the subtracted term is bounded above by $(5e/2)t^2 U_e<0.8$.
+
+The second shooting check gives
+\[
+ D_e>1.47>1.44>D,\qquad
+ D_e/A_e^{3/2}>0.93>0.92>D/A^{3/2}.
+\]
+The first comparison implies $M_e>M_*$ near zero. Both potentials are asymptotic to $1-r$ at the edge, hence the second implies $\rho_e>\rho_*$ just inside the surface. Equal total masses now give $M_e<M_*$ there.
+
+\includegraphics[width=\linewidth]{crossing.png}
+
+{\small\color{ink}The left panel illustrates the crossing proved above. The right shows the aperture ratio for this particular pair. The plot does not establish the proposed inequality.}
+\page{7 \quad Validating the two radial integrations}
+The proof uses the supplied \texttt{verify.py} with Arb balls at 192-bit working precision. The checks must all succeed. A floating-point trajectory alone would not bound the sign of a difference near a singular endpoint.
+
+\subt{Central series}
+Use $U=U_e$ with $e=0$ or $1/50$. Evolve $V$ by Section 4's equation in both cases, ignoring it for the second conclusion. Also evolve $I,J,K$ from zero with derivatives
+\[
+ t^2U^3,\qquad t^2 U^{3/2}V,\qquad t^2 U^{3/2}(4U+tU').
+\]
+These letters are local to the certificate. On the complex disk $|t|\le1/2$, integrate the two radial equations from zero. The operator for $y''+2y'/t=F$ with zero initial data is
+$t^2\int_0^1 s(1-s)F(st)\dd s$, of norm at most $1/24$. On $|U-1|\le1/2$, $|V|\le1$ the right sides have moduli below 2 and 9. Their row sums of absolute partial derivatives are below 3 and 13, with the principal square root. Thus the integral system maps this set into itself contractively. The regular solution is analytic inside. The first derivatives are bounded by $9/6$ using $y'=t\int_0^1s^2F(st)\dd s$. All seven functions have modulus below 10, including the three primitives by direct integration. Cauchy's estimate gives a tail after degree 52 below $2^{-112}$ for $|t|\le1/32$. The recurrence divides the radial source coefficient of degree $n-2$ by $n(n+1)$.
+
+\subt{March and stopping test}
+At each step the four primary variables $U,U',V,V'$ are enclosed by checking that their Picard image is contained in a trial box, with $U>0$. The continuous field is smooth there. Existence within the box follows from Picard iteration with the usual factorial convergence bound on a finite interval. Direct integration encloses the three primitives. Recursion of the first-order equations then gives Taylor coefficients at the left endpoint through degree 25 and encloses the degree-26 coefficient at every point of the step. Taylor's theorem bounds the remainder, including for subintervals and the composite tests in Section 8.
+
+For $e=0$ the integration stops at $3.653753736218$ with $0<U<3\cdot10^{-13}$. Over the next $2\cdot10^{-12}$ while positive, $|U''|,|V''|<1$ by the equations and the terminal box in the code. The slope lies in $(-0.21,-0.20)$, bounding the first zero by the mean value theorem. The code encloses $U'(R),V(R)$ and $I(R)$ by a final integration bound and computes $J_*=4\pi D^2 I(R)/R^3$. For $e=1/50$ we stop at $3.7167$ with $0<U<3\cdot10^{-5}$. Here $|U''|<1$ and $U'<-0.17$ until the zero within the next $0.0002$, sufficient for the strict comparisons of Section 6.
+\page{8 \quad Certifying the virial weight}
+It remains to establish (2) for $e=0$. In the center region $t\le1/32$ we bound $g$ directly. Use the same series enclosure for all the radii in the numerator as well as for the endpoint of integration. The weighted average of $U^{3/2}Q$ stays in its interval hull. Then $H=(Q/A-tU'g)/U$ gives both inequalities of (2) with room to spare.
+
+\subt{Interior}
+The dimensionless forms used here are
+\[
+ Z=t^3U^{5/2},\qquad G=\frac{5D}{2A}(2I+J+cK),\qquad
+ g=G/Z,\qquad H=\frac{ZQ/A-tU'G}{ZU}.
+\]
+We multiply the three strict inequalities in (2) by $ZU>0$ and form Taylor enclosures of the resulting expressions. Combining terms in the series before evaluation reduces cancellation. Subdivision is allowed. A failed sign test at maximum depth aborts the check. These tests cover the steps up to a point less than $0.00012$ in $t$ from $R$.
+
+\subt{Surface}
+For the remaining interval put $Y(p)=-r^4Q/M_*$, viewing $r$ as a function of the potential $p$. Changing variables in the backward integral for $g$ gives
+\[
+ r^3g=\frac52\int_0^1 v^{3/2}Y(pv)\dd v,\qquad
+ H=-\frac{M_*}{r^4}\frac{Y(p)-r^3g}{p}.
+\]
+By the mean value theorem the last quotient lies in $2/7$ times the interval hull of $\dd Y/\dd p$, as the normalized average of $1-v$ is $2/7$. We use
+\[
+ \frac{\dd Y}{\dd p}=
+ \frac{r^2}{M_*}\frac{\dd}{\dd r}\left(\frac{r^4Q}{M_*}\right).
+\]
+The code bounds $U',V,V'$ backwards from the root by $|U''|,|V''|<1$ on this short interval. Indeed the trial box with $0\le U\le 0.00003$, $|U'|<0.21$, $|V|,|V'|<1$ implies these second derivative bounds, which in turn keep all variables strictly within the indicated outer bounds. This yields $1.18<g<1.20$ and $0.84<H<0.86$ there. In particular no assumed smoothness past the first zero is needed.
+
+The verifier checks inequalities for the actual solution of the differential equations. The auxiliary ordinary differential equation and its central boundary data are part of the proof. No fitted potential profile enters these checks.
+
+\page{9 \quad What remains for a finite aperture}
+For an individual $b$, one could try replacing $2\rho_*-2J_*$ on the right of (1) by $2w_b\rho_*-2J_b(\rho_*)$. The zero-mean cancellation remains available. However, the new source has a square-root corner at the aperture, the admissibility conditions for the virial weight need fresh bounds, and the quadratic remainder must now be charged to $\int w_b\eta^2\dd V$. In particular a fixed unweighted estimate gives deteriorating control as $b$ tends to zero. The proof above supplies no conclusion for this extension.
+
+A counterexample would require a nonnegative, monotone distribution with a self-consistent potential and a certified aperture comparison. The mass crossing in Section 6 shows why a cumulative mass ordering is too strong. It does not yield such a counterexample. The full-sphere result does not rely on projected data or require a specified stellar tracer profile.
+
+\subt{Checks and reproducibility}
+The companion code gives the two shooting checks and the tests for (2). A separate floating-point implementation integrates both density profiles and the projected signals and produces the illustration. See the accompanying audit for numerical tolerances and limits. The only numerical assertions used as hypotheses of the analytic estimates are those verified with interval arithmetic.
+
+\subt{Related work}
+[1] N. W. Evans, J. L. Sanders and A. Geringer-Sameth, \emph{Simple J-Factors and D-Factors for Indirect Dark Matter Detection}, \href{https://arxiv.org/abs/1604.05599v2}{arXiv:1604.05599v2}. The distant-source approximation replaces the viewing cone by a cylinder.
+
+[2] T. Bert\'olez-Mart\'inez, D. Hooper and A. Khatee Zathul, \emph{Systematic Uncertainties and Their Impact on Gamma-Ray Searches for Dark Matter in Dwarf Galaxies}, \href{https://arxiv.org/abs/2609.20944v1}{arXiv:2609.20944v1}. Their discussion includes sensitivity to the assumed density profile.
+
+[3] Y. Guo and G. Rein, \emph{Isotropic steady states in galactic dynamics revised}, \href{https://arxiv.org/abs/math-ph/0010031v2}{arXiv:math-ph/0010031v2}, Eqs. (1.1)--(1.2). This is background on the choice of dynamical model and polytropes. Their stability question has a different objective.
+
+[4] J. An and N. W. Evans, \emph{Modified Virial Formulae and the Theory of Mass Estimators}, \href{https://arxiv.org/abs/1012.5180v1}{arXiv:1012.5180v1}, discussion of the spherical Jeans equation and virial averages.
+\end{document}
